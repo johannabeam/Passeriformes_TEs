@@ -1,0 +1,18 @@
+#!/bin/bash
+#SBATCH --chdir=./
+#SBATCH --job-name=phyluce_slide
+#SBATCH --partition nocona
+#SBATCH --nodes=1 --ntasks=36
+#SBATCH --time=24:00:00
+#SBATCH --mem-per-cpu=4G
+#SBATCH --output=phyluce_slice.out
+#SBATCH --error=phyluce_slice.err
+
+source activate phyluce
+
+phyluce_probe_slice_sequence_from_genomes \
+    --lastz pass_tes-genome-lastz \
+    --conf /home/johbeam/genomes.conf \
+    --flank 500 \
+    --name-pattern "avian-uce-baits.v2.tissues.5kV2A.fasta_v_{}.lastz.clean" \
+    --output pass_tes-genome-fasta

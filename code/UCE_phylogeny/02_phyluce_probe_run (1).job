@@ -1,0 +1,19 @@
+#!/bin/bash
+#SBATCH --chdir=./
+#SBATCH --job-name=phyluce_probe
+#SBATCH --partition nocona
+#SBATCH --nodes=1 --ntasks=36
+#SBATCH --time=48:00:00
+#SBATCH --mem-per-cpu=4G
+#SBATCH --output=phyluce_probe_v2.out
+#SBATCH --error=phyluce_probe_v2.err
+
+source activate phyluce
+
+phyluce_probe_run_multiple_lastzs_sqlite \
+    --db pass_tes.sqlite \
+    --output pass_tes-genome-lastz \
+    --scaffoldlist $(cat /home/johbeam/genomes.txt) \
+    --genome-base-path /lustre/scratch/johbeam/TEs/lastz_genomes \
+    --probefile /home/johbeam/code/avian-uce-baits.v2.tissues.5kV2A.fasta \
+    --cores 12

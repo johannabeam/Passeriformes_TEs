@@ -1,0 +1,20 @@
+#!/bin/bash
+#SBATCH --chdir=./
+#SBATCH --job-name=phyluce_align_get_gblocks_trimmed_alignments_from_untrimmed
+#SBATCH --partition nocona
+#SBATCH --nodes=1 --ntasks=12
+#SBATCH --time=12:00:00
+#SBATCH --mem-per-cpu=4G
+#SBATCH --output=phyluce_align_get_gblocks_trimmed_alignments_from_untrimmed.out
+#SBATCH --error=phyluce_align_get_gblocks_trimmed_alignments_from_untrimmed.err
+
+source activate phyluce
+
+# make sure we are in the correct directory
+cd taxon-sets/all
+
+phyluce_align_get_gblocks_trimmed_alignments_from_untrimmed \
+    --alignments mafft-nexus-internal-trimmed \
+    --output mafft-nexus-internal-trimmed-gblocks \
+    --cores 12 \
+    --log log

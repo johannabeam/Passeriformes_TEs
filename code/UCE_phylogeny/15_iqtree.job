@@ -1,0 +1,21 @@
+#!/bin/bash
+#SBATCH --chdir=./
+#SBATCH --job-name=iqtree
+#SBATCH --partition nocona
+#SBATCH --nodes=1 --ntasks=24
+#SBATCH --time=12:00:00
+#SBATCH --mem-per-cpu=4G
+#SBATCH --output=iqtree.out
+#SBATCH --error=iqtree.err
+
+source activate iqtree
+export PHYLIP=/home/johbeam/code/phyluce/taxon-sets/all/mafft-nexus-internal-trimmed-clean-100p-final
+export OUTDIR=/home/johbeam/code/iqtree_output
+mkdir -p $OUTDIR
+
+cd $OUTDIR
+
+iqtree -s $PHYLIP/concat.phylip \
+    -m GTR+I+G \
+    -T 12 \
+    --prefix Passeriformes_5k_100p

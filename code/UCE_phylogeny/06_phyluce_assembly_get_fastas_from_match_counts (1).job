@@ -1,0 +1,26 @@
+#!/bin/bash
+#SBATCH --chdir=./
+#SBATCH --job-name=phyluce_assembly_get_fastas_from_match_counts
+#SBATCH --partition nocona
+#SBATCH --nodes=1 --ntasks=12
+#SBATCH --time=12:00:00
+#SBATCH --mem-per-cpu=4G
+#SBATCH --output=phyluce_assembly_get_fastas_from_match_counts.out
+#SBATCH --error=phyluce_assembly_get_fastas_from_match_counts.err
+
+source activate phyluce
+
+# change to the taxon-sets/all directory
+cd taxon-sets/all
+
+# make a log directory to hold our log files - this keeps things neat
+mkdir -p log
+
+# get FASTA data for taxa in our taxon set
+phyluce_assembly_get_fastas_from_match_counts \
+    --contigs /home/johbeam/code/phyluce/contigs \
+    --locus-db /home/johbeam/code/phyluce/uce-search-results/probe.matches.sqlite \
+    --match-count-output /home/johbeam/code/phyluce/taxon-sets/all/all-taxa-incomplete.conf \
+    --output /home/johbeam/code/phyluce/taxon-sets/all/all-taxa-incomplete.fasta \
+    --incomplete-matrix /home/johbeam/code/phyluce/taxon-sets/all/all-taxa-incomplete.incomplete \
+    --log-path /home/johbeam/code/phyluce/taxon-sets/all/log

@@ -1,0 +1,21 @@
+#!/bin/bash
+#SBATCH --chdir=./
+#SBATCH --job-name=phyluce_assembly_get_match_counts
+#SBATCH --partition nocona
+#SBATCH --nodes=1 --ntasks=12
+#SBATCH --time=12:00:00
+#SBATCH --mem-per-cpu=4G
+#SBATCH --output=phyluce_assembly_get_match_counts.out
+#SBATCH --error=phyluce_assembly_get_match_counts.err
+
+source activate phyluce
+
+mkdir -p taxon-sets/all
+
+# create the data matrix configuration file
+phyluce_assembly_get_match_counts \
+    --locus-db /home/johbeam/code/phyluce/uce-search-results/probe.matches.sqlite \
+    --taxon-list-config /home/johbeam/taxon-set.conf \
+    --taxon-group 'all' \
+    --incomplete-matrix \
+    --output /home/johbeam/code/phyluce/taxon-sets/all/all-taxa-incomplete.conf
