@@ -1,0 +1,406 @@
+---
+title: "Pass_TEs_code"
+author: "Johanna K Beam"
+date: "2026-12-09"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+---
+title: "Songbird_transElements"
+output: html_document
+date: "2026-09-29"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+Step 1: build the database of all concatenated de-duped repeatmasker files 
+
+
+```{r}
+install.packages("dplyr")
+library(dplyr)
+library(data.table)
+```
+
+```{r}
+genome_list<-read.csv("pass_genomes_list.csv")
+assembly_info<-read.csv("assembly_info.csv")
+avonet <- read.csv("AVONET_eBirdtaxonomy.csv")
+merged_assembly_accession<- merge(genome_list, assembly_info, by ="accession")
+avonet_merge <- merge(avonet, genome_list, by = "species")
+write.csv(avonet_merge, file = "subsetted_avonet.csv")
+avonet_merge <-read.csv("subsetted_avonet.csv")
+repeats_chroms <- read.csv("_TEs_initial_by_chr_size.csv")
+div_rates <- read.csv("divrates.csv")
+namematch<-read.csv("TEspeciesname_matching.csv")
+merged_stats <-read.csv("merged_TE_stats.csv")
+repeats_chroms$species<-namematch$species[match(repeats_chroms$accession, namematch$accession)] 
+repeats_chroms$family<-namematch$family[match(repeats_chroms$accession, namematch$accession)] 
+
+repeats_chroms$divrate <- div_rates$diversification_rate[
+  match(repeats_chroms$species, div_rates$species)] 
+
+missing_ids <- setdiff(avonet_merge$species, genome_list$species)
+print(missing_ids)
+
+
+cols <- c("SW_score",	"perc_div",	"perc_del",	"perc_ins",	"query",	"q_start",	"q_end",	"q_leftover",	"orientation",	"repeat_match",	"class.family",	"r_start",	"r_end",	"r_leftover",	"ID",	"overlap")
+test<- read.table("GCA_042985785.1_USASK_Mmel_1_genomic.fna.no_dups.out", header = T, col.names=cols, sep = "\t", stringsAsFactors = FALSE)
+unique(test$class.family)
+unique(test$repeat_match)
+
+unk_dna <-subset(test, class.family == "DNA?")
+censtrig <-subset(test, class.family == "CENSTRIG")
+
+dir   <- "/lustre/scratch/johbeam/TEs/10_filtered"
+files <- list.files(dir, pattern = "\\.out$", full.names = TRUE)
+
+# ---- Set to your exact column names (check with the line below) ----
+# fread(files[1], nrows = 5)
+perc_div <- "perc_div"
+fam_col   <- "class.family"
+begin_col <- "q_start"
+end_col   <- "q_end"
+repeat_match <- "repeat_match"
+
+
+# Scaffold -> species lookup, keyed for fast matching
+lookup <- as.data.table(merged_assembly_accession)[, .(scaffold, short.name)]
+setkey(lookup, scaffold)
+
+summarise_file <- function(f) {
+  dt <- fread(f, select = c("query", perc_div, repeat_match,fam_col, begin_col, end_col), showProgress = FALSE)
+  setnames(dt, c("query", "perc_div","repeat_match","TE_Family", "begin", "end"))
+
+  # One species per file: match that file's scaffold names once, not every row
+  sp <- unique(lookup[.(unique(dt$query)), short.name, nomatch = 0L])
+  if (length(sp) != 1) warning(basename(f), ": matched ", length(sp), " species")
+
+  res <- dt[, .(CN = .N, Cov = sum(as.numeric(end) - as.numeric(begin) + 1)), by = TE_Family]
+  res[, `:=`(species = sp[1], file = basename(f))]
+  res
+}
+
+fc_long <- rbindlist(lapply(files, summarise_file))
+
+setDT(fc_long)
+# Wide tables: one row per TE family, one column per species, zeros where absent
+fc_all <- dcast(fc_long, TE_Family ~ species, value.var = "CN",  fill = 0)
+fc_cov <- dcast(fc_long, TE_Family ~ species, value.var = "Cov", fill = 0)
+
+# Save so you never have to redo this step
+fwrite(fc_long, "fc_long.csv")
+fwrite(fc_all,  "fc_all_CN.csv")
+
+fc_trans<-t(fc_all)
+
+fc_names <- fc_all[,1]
+colnames(fc_trans) <- fc_trans[1,]
+fc_trans <- fc_trans[-1, ]
+fc_trans<-as.data.frame(fc_trans)
+fc_trans[] <- lapply(fc_trans, as.numeric)
+
+unique(fc_all$TE_family)
+```
+
+
+```{r pressure, echo=FALSE}
+fc_long<-read.csv("fc_long.csv")
+fc_all<-read.csv("fc_all_CN.csv")
+```
+
+
+
+
+
+```{r}
+library(data.table)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(vegan)
+
+# ---- Load the saved counts ----
+fc_all <- fread("fc_all_CN.csv")
+
+# Drop non-TE categories RepeatMasker reports (adjust to your family labels)
+fc_all <- fc_all[!grepl("Simple_repeat|Low_complexity|Satellite|rRNA|tRNA|snRNA|scRNA|srpRNA|(CA)n|AVIXHoI|CAM2_GG|CENSTRIG",
+                        fc_all$TE_Family), ]
+
+# Species x family matrix
+mat <- as.matrix(fc_all, rownames = "TE_Family")
+mat <- t(mat)                         # rows = species, cols = TE families
+mat <- mat[, colSums(mat) > 0]        # drop families absent everywhere
+
+# Relative abundance: each species' CN as a proportion of its total TE hits.
+# This controls for genome size / assembly completeness differences.
+rel <- mat / rowSums(mat)
+
+# =========================================================
+# 1. Abundance: stacked bar of the top 15 families
+# =========================================================
+top_n <- 15
+top_fams <- names(sort(colSums(rel), decreasing = TRUE))[1:top_n]
+
+rel_long <- as.data.frame(rel) %>%
+  mutate(species = rownames(rel)) %>%
+  pivot_longer(-species, names_to = "TE_Family", values_to = "prop") %>%
+  mutate(TE_Family = ifelse(TE_Family %in% top_fams, TE_Family, "Other")) %>%
+  group_by(species, TE_Family) %>%
+  summarise(prop = sum(prop), .groups = "drop") %>%
+  mutate(TE_Family = factor(TE_Family, levels = c(top_fams, "Other")))
+
+p_bar <- ggplot(rel_long, aes(x = species, y = prop, fill = TE_Family)) +
+  geom_col(width = 1) +
+  scale_y_continuous(labels = scales::percent, expand = c(0, 0)) +
+  labs(x = NULL, y = "Proportion of TE copies", fill = "TE family") +
+  theme_classic() +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 5))
+p_bar
+ggsave("TE_CN_relative_abundance.pdf", p_bar, width = 14, height = 6)
+
+# =========================================================
+# 2. Abundance: heatmap of log10 CN for the top families
+# =========================================================
+heat_long <- as.data.frame(mat[, top_fams]) %>%
+  mutate(species = rownames(mat)) %>%
+  pivot_longer(-species, names_to = "TE_Family", values_to = "CN")
+
+p_heat <- ggplot(heat_long, aes(x = species, y = TE_Family, fill = log10(CN + 1))) +
+  geom_tile() +
+  scale_fill_viridis_c(name = "log10(CN + 1)") +
+  labs(x = NULL, y = NULL) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 5))
+p_heat
+ggsave("TE_CN_heatmap.pdf", p_heat, width = 14, height = 6)
+
+# =========================================================
+# 3. PCoA on Bray-Curtis distances of relative abundance
+# =========================================================
+fc_all <- fc_all[,-1 ]
+d  <- vegdist(fc_trans, method = "bray")
+pc <- cmdscale(d, k = 2, eig = TRUE)
+
+# % variance explained (positive eigenvalues only; Bray-Curtis can give negatives)
+eig_pos <- pc$eig[pc$eig > 0]
+pct <- round(100 * pc$eig[1:2] / sum(eig_pos), 1)
+
+pcoa_df <- data.frame(species = rownames(fc_trans),
+                      PC1 = pc$points[, 1],
+                      PC2 = pc$points[, 2], 
+                      family = avonet_merge$Family2)
+
+p_pcoa <- ggplot(pcoa_df, aes(PC1, PC2, color = family)) +
+  geom_point(size = 2.5, alpha = 0.8) +
+  labs(x = paste0("PCoA 1 (", pct[1], "%)"),
+       y = paste0("PCoA 2 (", pct[2], "%)")) +
+  theme_classic()+
+  geom_text(aes(label = family), size = 3, hjust = 0.5, vjust = -0.5)
+p_pcoa
+ggsave("TE_copyNumber_PCoA_byFamily.pdf", p_pcoa, width = 10, height = 7)
+```
+
+```{r}
+library(UpSetR)
+
+species <- setdiff(names(fc_all), "TE_Family")
+
+# Presence/absence: 1 if the family has >= 1 copy in that species
+pa <- fc_all
+pa[species] <- lapply(pa[species], function(x) as.integer(x > 0))
+
+# How many families are in every species ("core") vs. variable?
+n_sp <- rowSums(pa[species])
+table(core = n_sp == length(species))
+
+# UpSet plot
+up <- upset(pa,
+            sets = species,
+            order.by = "freq",
+            nintersects = 40,          # top 40 combinations only
+            keep.order = FALSE,        # sort species by set size
+            mainbar.y.label = "Number of TE families",
+            sets.x.label = "TE families present",
+            show.numbers = "yes",
+            point.size = 1.5,
+            line.size = 0.6,
+            text.scale = c(1.3, 1.1, 1, 0.8, 0.6, 1))  # small species labels
+
+# 106 sets is tall, so save to a big PDF rather than the plot pane
+pdf("TE_upset.pdf", width = 16, height = 22)
+print(up)
+up %>%
+  ggexport(
+    filename = "upset_all.png",
+    width = 3000,
+    height =5000,
+    pointsize = 12,
+    res = 350
+  )
+
+```
+
+```{r}
+library(ape); library(phangorn); library(GUniFrac); library(vegan); library(ggplot2)
+
+
+# --- Bird tree ---
+tree <- read.tree("Passeriformes_5k_100p_rooted_final.newick")                    # or read.nexus()
+if (inherits(tree, "multiPhylo")) tree <- tree[[1]]
+# tree$tip.label <- abbr(tree$tip.label)         # if tips need converting to "Acan_chlo" style
+if (!is.rooted(tree)) tree <- midpoint(tree)     # UniFrac needs a rooted tree
+tree <- multi2di(tree)
+
+namematch$species_clean_us <- gsub(" ", "_", namematch$species_clean)
+# Rename the tips of the tree to match the fc_all species names based on how they match up in namematch
+tree$tip.label<-namematch$short_name[match(tree$tip.label, namematch$species_clean_us)] 
+
+# --- TE families (rows) x bird species (columns) ---
+M <- as.matrix(fc_all)
+rownames(M) <- make.unique(fc_all$TE_Family)
+M <- M[, tree$tip.label]
+install.packages("igraph", type = "source")
+library(phytools)
+
+
+library(ape); library(ggplot2)
+
+# X_clr: species x TE families (CLR-transformed, rows in tree order) — from before
+phylo_pca <- function(tree, X) {
+  X    <- as.matrix(X)
+  n    <- nrow(X)
+  C    <- vcv(tree)[rownames(X), rownames(X)]      # phylogenetic covariance
+  invC <- solve(C)
+  one  <- matrix(1, n, 1)
+  a    <- solve(t(one) %*% invC %*% one) %*% t(one) %*% invC %*% X   # phylogenetic means
+  Y    <- X - one %*% a                             # centred on the root state
+  R    <- t(Y) %*% invC %*% Y / (n - 1)             # evolutionary covariance among TE families
+  e    <- eigen(R, symmetric = TRUE)
+  ev   <- pmax(e$values, 0)                         # CLR gives ~0 eigenvalues; clip tiny negatives
+  S    <- Y %*% e$vectors                           # species scores
+  colnames(S) <- paste0("pPC", seq_len(ncol(S)))
+  # Loadings: correlation of each TE family with each axis
+  L    <- (t(Y) %*% invC %*% S / (n - 1)) /
+          outer(sqrt(diag(R)), sqrt(pmax(ev, 1e-12)))
+  rownames(e$vectors) <- rownames(L) <- colnames(X)
+  list(scores = S, eig = ev, loadings = L, pct = 100 * ev / sum(ev))
+}
+
+pp  <- phylo_pca(tree, X_clr)
+pct <- round(pp$pct[1:2], 1)
+
+pp_df <- data.frame(species = rownames(pp$scores),
+                    PC1 = pp$scores[, 1], PC2 = pp$scores[, 2])
+pp_df$family <- avonet_merge$Family2[match(pp_df$species, avonet_merge$short_name)]  # your column names
+
+ggplot(pp_df, aes(PC1, PC2, color = family)) +
+  geom_point(size = 2.5, alpha = 0.8) +
+  geom_text(aes(label = species), size = 2.2, vjust = -0.6, show.legend = FALSE) +
+  labs(x = paste0("pPC1 (", pct[1], "%)"), y = paste0("pPC2 (", pct[2], "%)")) +
+  theme_classic()
+
+# Top TE families on pPC1
+head(pp$loadings[order(abs(pp$loadings[, 1]), decreasing = TRUE), 1:2], 15)
+```
+```{r}
+# There are several accessions (GCA_056459205, GCA_056776775, GCA_055672795, GCA_055697235, GCA_057381115, GCA_965287015, GCA_055697325) where the sex chromosomes are not labeled as Z or W but as 40 or 41. This messes things up if we try to rename chromosomes as macro or micro depending on length, because we only want that rule to apply to real autosomes!
+
+# Rename chromosomes that are 40 or 41 as Z if they are over 50mb, or as W if they are over 10mb (many W chroms are not well assembled, and thus have great variance in size)
+repeats_chroms <- repeats_chroms %>%
+  mutate(chr = case_when(
+    chr %in% c("40", "41") & chr_length > 50000000 ~ "Z",
+    chr %in% c("40", "41") & chr_length > 10000000 ~ "W",
+    .default = chr                      # leave every other row unchanged
+  ))
+
+# Add in type to separate autosomes from sex chromosomes
+repeats_chroms$chr_type <- ifelse(repeats_chroms$chr == "Z", "Z",
+                          ifelse(repeats_chroms$chr == "W", "W", "Autosome"))
+
+# Make dataframe of all the grouped lengths of the chromosomes
+merged_chr_length_by_species<-repeats_chroms %>%
+  group_by(species) %>%
+  summarize(genome_length   = sum(chr_length),
+            autosome_length = sum(chr_length[chr_type == "Autosome"]),
+            Z_length        = sum(chr_length[chr_type == "Z"]),
+            W_length        = sum(chr_length[chr_type == "W"]))
+
+merged <- merge(merged_stats, merged_chr_length_by_species, by = "species") |>
+  mutate(bp_of_TEs = case_when(
+    chr == "Autosomes" ~ Total * autosome_length,
+    chr == "Z"         ~ Total * Z_length,
+    chr == "W"         ~ Total * W_length,
+    .default = NA_real_
+  ))
+
+merged %>%
+  group_by(species) %>%
+  summarize(total_bp_of_TEs = sum(bp_of_TEs)) 
+
+merged <- merged %>%
+  group_by(species) %>%
+  mutate(total_bp_of_TEs = sum(bp_of_TEs, na.rm = TRUE)) %>%
+  ungroup()
+merged <- merged %>%
+  mutate(total_prop_of_TEs = total_bp_of_TEs / genome_length) %>%
+  ungroup()
+
+merged %>%
+  distinct(species, total_prop_of_TEs) %>%
+  arrange(desc(total_prop_of_TEs))%>% 
+  print(n = Inf)
+
+
+ggplot(merged, aes(x =Assembly.Stats.Total.Sequence.Length , y =total_prop_of_TEs, color = LongRead))+
+  geom_point()+
+  theme_classic()+
+    geom_smooth(method = "lm", formula = y ~ x, se = TRUE)+
+  labs(x = "Genome Assembly Length", y = "Total proportion of repeats")+
+  scale_color_bright(guide = F)
+
+```
+
+
+```{r}
+# Any autosome larger than 10mb is a macro, less than is a micro
+repeats_chroms <- repeats_chroms %>%
+  mutate(chr_type = case_when(
+    chr_type %in% c("Autosome") & chr_length >= 25000000 ~ "macro",
+    chr_type %in% c("Autosome") & chr_length <= 25000000 ~ "micro",
+    .default = chr_type                      # leave every other row unchanged
+  ))
+
+
+
+
+repeats_chroms$divrate_scaled <- as.numeric(log(repeats_chroms$divrate))
+
+ggplot(repeats_chroms, aes(x = chr_length, y = ltr_elements)) +
+  geom_point(data = subset(repeats_chroms, chr_type == "micro"),
+             color = "darkgray", size = 1.2) +
+    geom_point(data = subset(repeats_chroms, chr_type == "macro"),
+             color = "lightgray", size = 1.2) +
+  geom_point(data = subset(repeats_chroms, chr_type == "Z"),
+             color = "blue1", size = 1.5) +
+  geom_point(data = subset(repeats_chroms, chr_type == "W"),
+             color = "orange", size = 1.5) +
+  #scale_y_continuous(limits = c(0, 0.90)) +
+  labs(x = "Length", y = "LTRs Proportion") +
+  theme_classic(base_size = 14)
+  geom_smooth(aes(color = chr_type, fill = chr_type),
+              method = "lm", formula = y ~ x, se = TRUE)
+  
+  
+ggplot(repeats_chroms, aes(x = chr_type, y = ltr_elements_new)) +
+  geom_violin(outlier.shape = NA)+
+  #geom_jitter(width = 0.1, height = 0.01, alpha = 0.05)+
+  theme_classic()
+```
+
