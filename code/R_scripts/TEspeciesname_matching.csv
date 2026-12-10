@@ -1,0 +1,107 @@
+﻿short_name,short_name_2,species,family,Organism_Name,div_rate_species,species_clean,,accession
+Acan_chlo,acaChl,Acanthisitta_chloris,Acanthisittidae,Acanthisitta chloris,Acanthisitta chloris,Acanthisitta chloris,,GCA_016904835.1
+Acri_tris,acrTri,Acridotheres_tristis,Sturnidae,Acridotheres tristis,Acridotheres tristis,Acridotheres tristis,,GCA_037013685.1
+Acro_palu,acrPal,Acrocephalus_paludicola,Acrocephalidae,Acrocephalus paludicola,Acrocephalus paludicola,Acrocephalus paludicola,,GCA_965287075.1
+Acro_scir,acrSci,Acrocephalus_scirpaceus,Acrocephalidae,Acrocephalus scirpaceus scirpaceus,Acrocephalus scirpaceus,Acrocephalus scirpaceus,,GCA_910950805.1
+Aegi_caud,aegCau,Aegithalos_caudatus,Aegithalidae,Aegithalos caudatus,Aegithalos caudatus,Aegithalos caudatus,,GCA_977066295.1
+Agel_phoe,agePho,Agelaius_phoeniceus,Icteridae,Agelaius phoeniceus,Agelaius phoeniceus,Agelaius phoeniceus,,GCF_051311805.1
+Ammo_caud,ammCau,Ammospiza_caudacuta,Passerellidae,Ammospiza caudacuta,Ammodramus caudacutus,Ammospiza caudacuta,,GCF_027887145.1
+Ammo_mari,ammMar,Ammospiza_maritima,Passerellidae,Ammospiza maritima maritima,Ammodramus maritimus,Ammospiza maritima,,GCA_036010785.1
+Ammo_nels,ammNel,Ammospiza_nelsoni,Passerellidae,Ammospiza nelsoni,Ammodramus nelsoni,Ammospiza nelsoni,,GCF_027579445.1
+Anom_imbe,anoImb,Anomalospiza_imberbis,Viduidae,Anomalospiza imberbis,Anomalospiza imberbis,Anomalospiza imberbis,,GCF_031753505.1
+Aphe_coer,aphCoe,Aphelocoma_coerulescens,Corvidae,Aphelocoma coerulescens,Aphelocoma coerulescens,Aphelocoma coerulescens,,GCF_041296385.1
+Calc_lapp,calLap,Calcarius_lapponicus,Calcariidae,Calcarius lapponicus,Calcarius lapponicus,Calcarius lapponicus,,GCA_039654755.1
+Cama_parv,camPar,Camarhynchus_parvulus,Thraupidae,Camarhynchus parvulus,Camarhynchus parvulus,Camarhynchus parvulus,,GCF_901933205.1
+Cath_ustu,catUst,Catharus_ustulatus,Turdidae,Catharus ustulatus,Catharus ustulatus,Catharus ustulatus,,GCF_009819885.2
+Cert_amer,cerAme,Certhia_americana,Certhiidae,Certhia americana,Certhia americana,Certhia americana,,GCA_018697195.1
+Chir_lanc,chiLan,Chiroxiphia_lanceolata,Pipridae,Chiroxiphia lanceolata,Chiroxiphia pareola,Chiroxiphia lanceolata,,GCF_009829145.1
+Cinc_cinc,cinCin,Cinclus_cinclus,Cinclidae,Cinclus cinclus,Cinclus cinclus,Cinclus cinclus,,GCF_963662255.1
+Cocc_cocc,cocCoc,Coccothraustes_coccothraustes,Fringillidae,Coccothraustes coccothraustes,Coccothraustes coccothraustes,Coccothraustes coccothraustes,,GCA_965649865.1
+Colo_mone,colMon,Coloeus_monedula,Corvidae,Coloeus monedula,Corvus monedula,Corvus monedula,,GCA_013407035.1
+Cops_sech,copSec,Copsychus_sechellarum,Muscicapidae,Copsychus sechellarum,Copsychus sechellarum,Copsychus sechellarum,,GCA_054084125.1
+Corv_corn,corCor,Corvus_cornix,Corvidae,Corvus cornix cornix,Corvus corone,Corvus cornix,,GCF_000738735.6
+Corv_hawa,corHaw,Corvus_hawaiiensis,Corvidae,Corvus hawaiiensis,Corvus hawaiiensis,Corvus hawaiiensis,,GCF_020740725.1
+Corv_mone,corMon,Corvus_moneduloides,Corvidae,Corvus moneduloides,Corvus orru,Corvus moneduloides,,GCF_009650955.1
+Cyan_caer,cyaCae,Cyanistes_caeruleus,Paridae,Cyanistes caeruleus,Parus caeruleus,Cyanistes caeruleus,,GCA_971803275.1
+Cyan_cris,cyaCri,Cyanocitta_cristata,Corvidae,Cyanocitta cristata,Cyanocitta cristata,Cyanocitta cristata,,GCA_046129655.1
+Digl_brun,digBru,Diglossa_brunneiventris,Thraupidae,Diglossa brunneiventris,Diglossa brunneiventris,Diglossa brunneiventris,,GCA_019023105.1
+Embe_aure,embAur,Emberiza_aureola,Emberizidae,Emberiza aureola,Emberiza aureola,Emberiza aureola,,GCA_050947545.1
+Erit_rube,eriRub,Erithacus_rubecula,Muscicapidae,Erithacus rubecula,Erithacus rubecula,Erithacus rubecula,,GCA_903797595.2
+Fice_albi,ficAlb,Ficedula_albicollis,Muscicapidae,Ficedula albicollis,Ficedula albicollis,Ficedula albicollis,,GCF_000247815.1
+Frin_coel,friCoe,Fringilla_coelebs,Fringillidae,Fringilla coelebs,Fringilla coelebs,Fringilla coelebs,,GCA_963513975.1
+Geot_tric,geoTri,Geothlypis_trichas,Parulidae,Geothlypis trichas,Geothlypis trichas,Geothlypis trichas,,GCA_009764595.1
+Haem_mexi,haeMex,Haemorhous_mexicanus,Fringillidae,Haemorhous mexicanus,Carpodacus mexicanus,Haemorhous mexicanus,,GCF_027477595.1
+Hiru_rust,hirRus,Hirundo_rustica,Hirundinidae,Hirundo rustica,Hirundo rustica,Hirundo rustica,,GCF_015227805.2
+Junc_hyem,junHye,Junco_hyemalis,Passerellidae,Junco hyemalis,Junco hyemalis,Junco hyemalis,,GCA_003829775.2
+Lamp_supe,lamSup,Lamprotornis_superbus,Sturnidae,Lamprotornis superbus,Lamprotornis superbus,Lamprotornis superbus,,GCA_015883425.2
+Lich_cass,licCas,Lichenostomus_cassidix,Meliphagidae,Lichenostomus cassidix,Lichenostomus ornatus,Lichenostomus melanops,,GCA_008360975.3
+Lonc_stri,lonStr,Lonchura_striata,Estrildidae,Lonchura striata,Lonchura striata,Lonchura striata,,GCF_046129695.1
+Lusc_lusc,lusLus,Luscinia_luscinia,Muscicapidae,Luscinia luscinia,Luscinia luscinia,Luscinia luscinia,,GCA_034336685.1
+Lusc_mega,lusMeg,Luscinia_megarhynchos,Muscicapidae,Luscinia megarhynchos,Luscinia megarhynchos,Luscinia megarhynchos,,GCA_034336665.1
+Lyco_pyrr,lycPyr,Lycocorax_pyrrhopterus,Paradisaeidae,Lycocorax pyrrhopterus obiensis,Lycocorax pyrrhopterus,Lycocorax pyrrhopterus,,GCA_014706295.2
+Malu_cyan,malCya,Malurus_cyaneus,Maluridae,Malurus cyaneus samueli,Malurus cyaneus,Malurus cyaneus,,GCA_009741485.1
+Melo_geor,melGeo,Melospiza_georgiana,Passerellidae,Melospiza georgiana,Melospiza georgiana,Melospiza georgiana,,GCF_028018845.1
+Melo_melo,melMel,Melospiza_melodia,Passerellidae,Melospiza melodia melodia,Melospiza melodia,Melospiza melodia,,GCF_035770615.1
+Mimu_mela,mimMel,Mimus_melanotis,Mimidae,Mimus melanotis,Mimus melanotis,Mimus melanotis,,GCA_042985785.1
+Molo_aene,molAen,Molothrus_aeneus,Icteridae,Molothrus aeneus,Molothrus aeneus,Molothrus aeneus,,GCF_037042795.1
+Molo_ater,molAte,Molothrus_ater,Icteridae,Molothrus ater,Molothrus ater,Molothrus ater,,GCF_012460135.2
+Mota_alba,motAlb,Motacilla_alba,Motacillidae,Motacilla alba alba,Motacilla alba,Motacilla alba,,GCF_015832195.1
+Myzo_card,myzCar,Myzomela_cardinalis,Meliphagidae,Myzomela cardinalis,Myzomela cardinalis,Myzomela cardinalis,,GCA_051294465.1
+Myzo_tris,myzTri,Myzomela_tristrami,Meliphagidae,Myzomela tristrami,Myzomela cardinalis,Myzomela tristrami,,GCA_051294455.1
+Oena_mela,oenMel,Oenanthe_melanoleuca,Muscicapidae,Oenanthe melanoleuca,Oenanthe hispanica,Oenanthe melanoleuca,,GCF_029582105.1
+Paru_majo,parMaj,Parus_major,Paridae,Parus major,Parus major,Parus major,,GCF_001522545.3
+Pass_dome,pasDom,Passer_domesticus,Passerellidae,Passer domesticus,Passer domesticus,Passer domesticus,,GCF_036417665.1
+Pass_sand,pasSan,Passerculus_sandwichensis,Passerellidae,Passerculus sandwichensis,Passerculus sandwichensis,Passerculus sandwichensis,,GCA_031885435.1
+Peri_ater,perAte,Periparus_ater,Paridae,Periparus ater,Parus ater,Periparus ater,,GCA_032357785.1
+Phyl_troc,phyTro,Phylloscopus_trochiloides,Phylloscopidae,Phylloscopus trochiloides,Phylloscopus trochiloides,Phylloscopus trochiloides,,GCA_048593965.1
+Pith_albi,pitAlb,Pithys_albifrons,Thamnophilidae,Pithys albifrons albifrons,Pithys albifrons,Pithys albifrons,,GCF_047495875.1
+Poec_atri,poeAtr,Poecile_atricapillus,Paridae,Poecile atricapillus,Parus atricapillus,Poecile atricapillus,,GCF_030490865.1
+Poec_mont,poeMon,Poecile_montanus,Paridae,Poecile montanus,Parus montanus,Poecile montanus,,GCA_038429875.2
+Prin_subf,priSub,Prinia_subflava,Cisticolidae,Prinia subflava,Prinia subflava,Prinia subflava,,GCF_021018805.1
+Pseu_humi,pseHum,Pseudopodoces_humilis,Paridae,Pseudopodoces humilis,Pseudopodoces humilis,Pseudopodoces humilis,,GCA_049639895.1
+Pseu_pipr,psePip,Pseudopipra_pipra,Pipridae,Pseudopipra pipra,Pipra pipra,Pseudopipra pipra,,GCF_036250125.1
+Pyro_nanu,pyrNan,Pyrocephalus_nanus,Tyrannidae,Pyrocephalus nanus,Pyrocephalus rubinus,Pyrocephalus nanus,,GCA_038380795.1
+Pyrr_muri,pyrMur,Pyrrhula_murina,Fringillidae,Pyrrhula murina,Pyrrhula pyrrhula,Pyrrhula murina,,GCA_965183895.1
+Rheg_hoff,rheHof,Rhegmatorhina_hoffmannsi,Thamnophilidae,Rhegmatorhina hoffmannsi,Rhegmatorhina hoffmannsi,Rhegmatorhina hoffmannsi,,GCA_013398505.2
+Seri_cana,serCan,Serinus_canaria,Fringillidae,Serinus canaria,Serinus canaria,Serinus canaria,,GCF_022539315.1
+Seto_coro,setCor,Setophaga_coronata,Parulidae,Setophaga coronata coronata,Dendroica coronata,Setophaga coronata,,GCA_001746935.2
+Sitt_caro,sitCar,Sitta_carolinensis,Sittidae,Sitta carolinensis,Sitta carolinensis,Sitta carolinensis,,GCA_032173965.1
+Spin_pinu,spiPin,Spinus_pinus,Fringillidae,Spinus pinus,Carduelis pinus,Spinus pinus,,GCA_053477405.1
+Stur_vulg,stuVul,Sturnus_vulgaris,Sturnidae,Sturnus vulgaris,Sturnus vulgaris,Sturnus vulgaris,,GCA_052056855.1
+Sylv_atri,sylAtr,Sylvia_atricapilla,Sylviidae,Sylvia atricapilla,Sylvia atricapilla,Sylvia atricapilla,,GCF_009819655.1
+Sylv_bori,sylBor,Sylvia_borin,Sylviidae,Sylvia borin,Sylvia borin,Sylvia borin,,GCA_014839755.1
+Taen_gutt,taeGut,Taeniopygia_guttata,Estrildidae,Taeniopygia guttata,Taeniopygia guttata,Taeniopygia guttata,,GCF_048771995.1
+Turd_ilia,turIli,Turdus_iliacus,Turdidae,Turdus iliacus,Turdus iliacus,Turdus iliacus,,GCA_965287035.1
+Turd_meru,turMer,Turdus_merula,Turdidae,Turdus merula,Turdus merula,Turdus merula,,GCA_965287015.2
+Turd_migr,turMig,Turdus_migratorius,Turdidae,Turdus migratorius,Turdus migratorius,Turdus migratorius,,GCA_052324695.1
+Turd_phil,turPhi,Turdus_philomelos,Turdidae,Turdus philomelos,Turdus philomelos,Turdus philomelos,,GCA_965287025.1
+Vidu_chal,vidCha,Vidua_chalybeata,Viduidae,Vidua chalybeata,Vidua chalybeata,Vidua chalybeata,,GCF_026979565.1
+Vidu_macr,vidMac,Vidua_macroura,Viduidae,Vidua macroura,Vidua macroura,Vidua macroura,,GCF_024509145.1
+Will_vidu,wilVid,Willisornis_vidua,Thamnophilidae,Willisornis vidua,Willisornis poecilinotus,Willisornis vidua,,GCA_045364795.1
+Zono_albi,zonAlb,Zonotrichia_albicollis,Passerellidae,Zonotrichia albicollis,Zonotrichia albicollis,Zonotrichia albicollis,,GCF_047830755.1
+Zono_cape,zonCap,Zonotrichia_capensis,Passerellidae,Zonotrichia capensis,Zonotrichia capensis,Zonotrichia capensis,,GCA_045269165.1
+Zono_leuc,zonLeu,Zonotrichia_leucophrys,Passerellidae,Zonotrichia leucophrys gambelii,Zonotrichia leucophrys,Zonotrichia leucophrys,,GCF_028769735.1
+Zost_late,zosLat,Zosterops_lateralis,Zosteropidae,Zosterops lateralis,Zosterops lateralis,Zosterops lateralis,,GCA_965231275.1
+Acro_sech,acrSec,Acrocephalus_sechellensis,Acrocephalidae,Acrocephalus sechellensis,Acrocephalus sechellensis,Acrocephalus sechellensis,,GCA_977063075.1
+Baeo_bico,baeBic,Baeolophus_bicolor,Paridae,Baeolophus bicolor,Baeolophus bicolor,Baeolophus bicolor,,GCA_055761795.1
+Cecr_daur,cecDau,Cecropis_daurica,Hirundinidae,Cecropis daurica,Hirundo daurica,Cecropis daurica,,GCA_057381115.1
+Dume_caro,dumCar,Dumetella_carolinensis,Mimidae,Dumetella carolinensis,Dumetella carolinensis,Dumetella carolinensis,,GCA_057427935.1
+Embe_pusi,embPus,Emberiza_pusilla,Emberizidae,Emberiza pusilla,Emberiza pusilla,Emberiza pusilla,,GCA_055672795.1
+Embe_rust,embRus,Emberiza_rustica,Emberizidae,Emberiza rustica,Emberiza rustica,Emberiza rustica,,GCA_055672765.1
+Embe_ruti,embRut,Emberiza_rutila,Emberizidae,Emberiza rutila,Emberiza rutila,Emberiza rutila,,GCA_055697325.1
+Embe_spod,embSpo,Emberiza_spodocephala,Emberizidae,Emberiza spodocephala,Emberiza spodocephala,Emberiza spodocephala,,GCA_055697235.1
+Embe_taha,embTah,Emberiza_tahapisi,Emberizidae,Emberiza tahapisi,Emberiza tahapisi,Emberiza tahapisi,,GCA_058130095.1
+Embe_tris,embTri,Emberiza_tristrami,Emberizidae,Emberiza tristrami,Emberiza tristrami,Emberiza tristrami,,GCA_056459205.1
+Lonc_oryz,lonOry,Lonchura_oryzivora,Estrildidae,Lonchura oryzivora,Padda oryzivora,Padda oryzivora,,GCA_056776775.1
+Lull_arbo,lulArb,Lullula_arborea,Alaudidae,Lullula arborea,Lullula arborea,Lullula arborea,,GCA_987195895.1
+Lusc_svec,lusSve,Luscinia_svecica,Muscicapidae,Luscinia svecica,Luscinia svecica,Luscinia svecica,,GCA_965655245.2
+Mano_mela,manMel,Manorina_melanocephala,Meliphagidae,Manorina melanocephala,Manorina melanocephala,Manorina melanocephala,,GCA_060511745.1
+Myio_orna,myiOrn,Myioborus_ornatus,Parulidae,Myioborus ornatus,Myioborus ornatus,Myioborus ornatus,,GCA_057814835.1
+Peri_cana,perCan,Perisoreus_canadensis,Corvidae,Perisoreus canadensis canadensis,Perisoreus canadensis,Perisoreus canadensis,,GCA_056138905.1
+Poep_acut,poeAcu,Poephila_acuticauda,Estrildidae,Poephila acuticauda hecki,Poephila acuticauda,Poephila acuticauda,,GCA_057534655.1
+Pter_cour,pteCou,Pterorhinus_courtoisi,Leiothrichidae,Pterorhinus courtoisi,Garrulax mitratus,Pterorhinus courtoisi,,GCA_054913815.1
+Ripa_ripa,ripRip,Riparia_riparia,Hirundinidae,Riparia riparia,Riparia riparia,Riparia riparia,,GCA_055001455.1
+Sayo_phoe,sayPho,Sayornis_phoebe,Tyrannidae,Sayornis phoebe,Sayornis phoebe,Sayornis phoebe,,GCA_055470965.1
+Spin_tris,spiTri,Spinus_tristis,Fringillidae,Spinus tristis,Carduelis tristis,Spinus tristis,,GCA_057381415.1
+Spiz_pass,spiPas,Spizella_passerina,Passerellidae,Spizella passerina,Spizella passerina,Spizella passerina,,GCA_056783625.1
+Trog_aedo,troAed,Troglodytes_aedon,Troglodytidae,Troglodytes aedon,Troglodytes aedon,Troglodytes aedon,,GCA_057917895.1
